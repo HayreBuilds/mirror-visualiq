@@ -1,79 +1,63 @@
-# 🚀 VISUALIQ
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![NVIDIA NIM](https://img.shields.io/badge/NVIDIA-NIM-76B900?logo=nvidia&logoColor=white)](https://build.nvidia.com) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/HayreBuilds/visualiq/pulls)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/HayreBuilds/visualiq/ci.yml?branch=main)](https://github.com/HayreBuilds/visualiq/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![NVIDIA NIM](https://img.shields.io/badge/NVIDIA-NIM-76B900?logo=nvidia&logoColor=white)](https://build.nvidia.com)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/HayreBuilds/visualiq/pulls)
-[![Star History](https://img.shields.io/github/stars/HayreBuilds/visualiq?style=social)](https://github.com/HayreBuilds/visualiq/stargazers)
+# VisualIQ — AI Chart & Data Image Analyzer
 
-**Advanced Visual Reasoning & Chart-to-Data Intelligence.**
+> Screenshot any chart. Get the actual data, analysis, and follow-up visualizations.
 
-> **VISUALIQ** is a high-performance full-stack application leveraging the latest NVIDIA NIM APIs to solve complex domain-specific challenges with state-of-the-art AI.
+VisualIQ converts any chart, graph, or data table image into editable data, writes AI analysis, and generates new visualizations — turning static images into living datasets.
 
----
+## Features
 
-## ✨ Key Features
+- **Chart-to-Data** — Google DePlot converts any chart image into a data table
+- **Visual Comprehension** — LLaMA-3.2-Vision understands what the chart shows
+- **Text Extraction** — PaLiGemma extracts axis labels, legend entries, values
+- **Table Reconstruction** — NemoRetriever for complex embedded tables
+- **AI Analysis** — Nemotron-Super writes trend analysis, outlier detection, projections
+- **Follow-up Charts** — Recharts renders new visualizations from extracted data
+- **Export** — Download as CSV, Excel, or JSON
+- **Search** — Semantic search across all analyzed charts
 
-- **🧠 Powered by NVIDIA NIM**: Seamless integration with specialized AI endpoints.
-- **⚛️ Modern Tech Stack**: Built with React, Express, and TypeScript.
-- **🛡️ Enterprise Ready**: Includes security middleware, PII detection, and rate limiting.
-- **⚡ Real-time Processing**: Streaming support for LLM responses and real-time data visualization.
-- **🎨 Premium UI**: Beautiful, responsive interface designed for power users.
+## Tech Stack
 
----
+- **Frontend**: React 18 + TypeScript + Tailwind CSS + Vite + Recharts
+- **Backend**: Node.js + Express + TypeScript
+- **AI**: 6 NVIDIA NIM endpoints
+- **File Processing**: Sharp for image preprocessing
 
-## 🚀 Quick Start
+## Quick Start
 
-### 1. Configure Environment
-Create a `.env` file in the root directory:
-```env
-NVIDIA_API_KEY=nvapi-your-key-here
-PORT=3001
-```
-
-### 2. Install & Run
 ```bash
-# Install dependencies
-npm install
+git clone https://github.com/HayreBuilds/visualiq.git
+cd visualiq
+cp .env.example .env
 
-# Start development server
-npm run dev
+cd backend && npm install
+cd ../frontend && npm install
+
+cd backend && npm run dev
+cd ../frontend && npm run dev
 ```
 
----
+## API Endpoints
 
-## 🛠️ Tech Stack
+| Method | Route | Description |
+|--------|-------|-------------|
+| POST | `/api/analyze/chart` | Analyze a chart image |
+| POST | `/api/analyze/table` | Extract table from image |
+| GET | `/api/analyses` | List all analyses |
+| GET | `/api/analyses/:id` | Get analysis with extracted data |
+| GET | `/api/analyses/:id/export` | Export data as CSV/JSON |
+| POST | `/api/search` | Search across analyzed charts |
 
-- **Frontend**: React 18, Tailwind CSS, Lucide Icons, Axios
-- **Backend**: Node.js, Express, TypeScript, Helmet, Morgan
-- **AI Models**: NVIDIA NIM (Nemotron, LLaMA-Vision, ESMFold, etc.)
+## NVIDIA Endpoints Used
 
----
+- `google/deplot` — Chart-to-data-table conversion (the unique engine)
+- `llama-3.2-11b-vision-instruct` — Visual chart comprehension
+- `paligemma` — Label and axis value extraction
+- `nemotron-table-structure-v1` — Table image reconstruction
+- `nemotron-3-super-120b-a12b` — Trend analysis and insights
+- `nv-embedqa-e5-v5` — Chart archive semantic search
 
-## 🤝 Contributing
+## License
 
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) to get started.
-
----
-
-## 📄 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
-
----
-
-## 💖 Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=HayreBuilds/visualiq&type=Date)](https://star-history.com/#HayreBuilds/visualiq&Date)
-
----
-
-## 🛡️ Badge
-
-Add this to your own project's README to show you use **VISUALIQ**:
-
-[![Powered by VISUALIQ](https://img.shields.io/badge/Powered--by-VISUALIQ-blue)](https://github.com/HayreBuilds/visualiq)
-
-```md
-[![Powered by VISUALIQ](https://img.shields.io/badge/Powered--by-VISUALIQ-blue)](https://github.com/HayreBuilds/visualiq)
-```
+MIT
